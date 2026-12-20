@@ -1,0 +1,22 @@
+{
+  "revision": "A - preliminar",
+  "units": "mm",
+  "assembly_body_count": 27,
+  "max_platform_mm": [
+    450,
+    450
+  ],
+  "base_frame_mm": [
+    500,
+    500
+  ],
+  "overall_with_feet_mm": [
+    510,
+    510,
+    137
+  ],
+  "steel_mass_kg_approx": 14.808,
+  "moving_steel_mass_kg_approx": 9.623,
+  "cell_model": "reference envelope only; mounting interfaces not released",
+  "structural_load_rating": "not validated"
+}

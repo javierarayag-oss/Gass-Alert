@@ -1,0 +1,25 @@
+Validacion de software — 20-12-2026
+
+test_alert_history_survives_restart (test_monitor.PrototypeTests.test_alert_history_survives_restart) ... ok
+test_authorization_is_device_specific (test_monitor.PrototypeTests.test_authorization_is_device_specific) ... ok
+test_duplicate_and_rapid_samples_do_not_confirm (test_monitor.PrototypeTests.test_duplicate_and_rapid_samples_do_not_confirm) ... ok
+test_gap_resets_confirmation_and_reports_offline (test_monitor.PrototypeTests.test_gap_resets_confirmation_and_reports_offline) ... ok
+test_initial_critical_only_one_alert_per_recipient (test_monitor.PrototypeTests.test_initial_critical_only_one_alert_per_recipient) ... ok
+test_invalid_saturated_and_extra_recipient_payloads (test_monitor.PrototypeTests.test_invalid_saturated_and_extra_recipient_payloads) ... ok
+test_missing_cylinder_does_not_mean_empty (test_monitor.PrototypeTests.test_missing_cylinder_does_not_mean_empty) ... ok
+test_no_configured_recipients_means_no_deliveries (test_monitor.PrototypeTests.test_no_configured_recipients_means_no_deliveries) ... ok
+test_nominals_11_15_45 (test_monitor.PrototypeTests.test_nominals_11_15_45) ... ok
+test_pending_calibration_blocks_alerts (test_monitor.PrototypeTests.test_pending_calibration_blocks_alerts) ... ok
+test_recipient_revocation_and_retry_independent (test_monitor.PrototypeTests.test_recipient_revocation_and_retry_independent) ... ok
+test_three_samples_and_no_repeats (test_monitor.PrototypeTests.test_three_samples_and_no_repeats) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.009s
+
+OK
+
+HTTP local: clave valida, rechazo 401 y calculo para 45 kg verificados.
+Simulador: sintaxis JavaScript, cambio de formatos, confirmacion de avisos y ausencia de duplicados verificados con DOM de prueba.
+
+No se enviaron mensajes externos.
+Pendiente: compilacion/carga ESPHome, construccion, calibracion, precision, ensayos ambientales y entrega real de Telegram/correo.

@@ -1,0 +1,27 @@
+﻿Codigo;Descripcion;Especificacion;Cantidad_1;Cantidad_5;Unidad;Observacion
+M01;Plancha superior;Acero 450x450x4 mm;1;5;pieza;"Sin perforaciones; revisar rigidez y soldadura"
+M02;Larguero movil;Tubo 25x25x2 mm, L=350;2;10;pieza;Corte recto
+M03;Travesano movil;Tubo 25x25x2 mm, L=300;2;10;pieza;"Corte recto; bastidor exterior 350x350"
+M04;Portaplataforma;Placa 350x60x8 mm;1;5;pieza;Patron de celda pendiente
+M05;Separador movil;Placa 44x33x6 mm;1;5;pieza;"Patron pendiente; verificar extremo movil"
+M06;Separador fijo;Placa 44x33x6 mm;1;5;pieza;"Patron pendiente; verificar extremo fijo"
+M07;Soporte fijo de celda;Placa 80x60x8 mm;1;5;pieza;Patron de celda pendiente
+M08;Larguero base;Tubo 30x30x2 mm, L=500;2;10;pieza;Corte recto
+M09;Travesano base;Tubo 30x30x2 mm, L=440;3;15;pieza;2 perimetrales y 1 interior
+M10;Lengueta de tope;"Placa 50x80x6 mm; 1 agujero 11";4;20;pieza;Revisar posicion antes de soldar
+C01;Celda de carga;Zemic L6E3 150 kg de referencia;1;5;pieza;Confirmar ficha, excitacion, revision, montaje y precio
+C02;Tornillo tope;M10x100 orientativo;4;20;pieza;Holgura y largo finales pendientes
+C02a;Tuerca para tope;M10;8;40;pieza;"2 por tope; revisar metodo de fijacion"
+C02b;Arandela para tope;M10;8;40;pieza;Segun detalle final de fijacion
+C03;Apoyo de base;40x40x10 orientativo;4;20;pieza;Material, retencion y carga admisible por definir
+C04;Fijacion de celda;M8 segun ficha de referencia;8;40;pieza;Longitud, calidad y torque sujetos a ficha y apilamiento reales
+E01;Controlador;ESP32 DevKit clasico, Wi-Fi 2.4 GHz;1;5;pieza;Confirmar modelo y regulador
+E02;Conversor de pesaje;HX711 con VCC/VDD separados o equivalente compatible;1;5;pieza;Confirmar E+ real compatible con excitacion de la celda
+E03;Alimentacion;"Fuente USB regulada 5 V; corriente segun conjunto";1;5;pieza;"Ubicar fuente fuera de zona peligrosa; adaptador conforme para su uso"
+E04;Caja electronica;ABS/PC, minimo orientativo 160x100x60 mm;1;5;pieza;"Dimensiones y grado ambiental segun lugar; no equivale a Ex"
+E05;Prensaestopa de celda;Apto para cable real del sensor;1;5;pieza;Confirmar diametro exterior y proteccion
+E06;Cableado y terminales;Kit de conductores, conectores y separadores PCB;1;5;kit;Cable de senal apantallado segun fabricante
+E07;Cable USB;Compatible con ESP32 y fuente;1;5;pieza;Ruta protegida del movimiento
+S01;Servicio receptor;Python en equipo encendido o alojamiento;1;1;servicio compartido;"Puede servir a las cinco unidades; alojamiento pendiente"
+S02;Cuentas de avisos;Bot Telegram y cuenta SMTP;1;1;configuracion compartida;"Destinatarios separados por medidor; servicio no incluido"
+F01;Terminacion;Proteccion anticorrosiva;1;5;kit;"Cantidad segun aplicacion; no pintar apoyos de precision"

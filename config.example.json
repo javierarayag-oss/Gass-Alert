@@ -1,0 +1,18 @@
+{
+  "confirm_samples": 3,
+  "sample_min_seconds": 45,
+  "offline_seconds": 900,
+  "devices": {
+    "gas-01": {
+      "name": "Prototipo 45 kg",
+      "token": "GENERAR_CON_PYTHON_GAS_MONITOR_INIT",
+      "cycle": "recambio-001",
+      "nominal_kg": 45,
+      "tare_kg": null,
+      "accessory_kg": 0,
+      "max_cylinder_kg": 100,
+      "calibration": null,
+      "recipients": {"telegram": [], "email": []}
+    }
+  }
+}

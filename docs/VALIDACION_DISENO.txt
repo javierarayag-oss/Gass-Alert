@@ -1,0 +1,6 @@
+20-12-2026
+STEP: importacion de vuelta correcta; 27 solidos validos.
+DXF: auditoria sin errores; 6 contornos de piezas.
+PDF: 6 laminas A3 renderizadas y revisadas; todas marcadas preliminares.
+Software: 12 pruebas aprobadas.
+No se ha realizado calculo estructural, ensayo fisico, compilacion/carga de firmware ni envio real de avisos.
