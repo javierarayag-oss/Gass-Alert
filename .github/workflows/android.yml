@@ -33,11 +33,11 @@ jobs:
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose android/app/build/outputs/apk/debug/app-debug.apk
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/Gass_Alert_Prototipo_v0_2.apk
-          sha256sum apk-output/Gass_Alert_Prototipo_v0_2.apk > apk-output/SHA256SUMS.txt
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/Gass_Alert_Prototipo_v0_2_1.apk
+          sha256sum apk-output/Gass_Alert_Prototipo_v0_2_1.apk > apk-output/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Gass-Alert-APK-v0.2
+          name: Gass-Alert-APK-v0.2.1
           path: apk-output/*
           retention-days: 30
           if-no-files-found: error

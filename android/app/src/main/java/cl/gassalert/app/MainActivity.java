@@ -2,7 +2,12 @@ package cl.gassalert.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -40,12 +45,39 @@ public final class MainActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return true; }
         });
         web.addJavascriptInterface(new Bridge(), "GassAndroid");
-        web.setOnApplyWindowInsetsListener((view, insets) -> {
-            view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                            insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
-            return insets;
+        // WebView padding does not keep HTML out of the system bars. Resize it
+        // inside a native container, including when Android 15 enforces edge-to-edge.
+        FrameLayout safeArea = new FrameLayout(this);
+        safeArea.setBackgroundColor(Color.WHITE);
+        safeArea.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(false);
+        }
+        safeArea.setOnApplyWindowInsetsListener((view, insets) -> {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Insets safe = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                return WindowInsets.CONSUMED;
+            }
+            int left = insets.getSystemWindowInsetLeft();
+            int top = insets.getSystemWindowInsetTop();
+            int right = insets.getSystemWindowInsetRight();
+            int bottom = insets.getSystemWindowInsetBottom();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && insets.getDisplayCutout() != null) {
+                left = Math.max(left, insets.getDisplayCutout().getSafeInsetLeft());
+                top = Math.max(top, insets.getDisplayCutout().getSafeInsetTop());
+                right = Math.max(right, insets.getDisplayCutout().getSafeInsetRight());
+                bottom = Math.max(bottom, insets.getDisplayCutout().getSafeInsetBottom());
+            }
+            view.setPadding(left, top, right, bottom);
+            WindowInsets remaining = insets.consumeSystemWindowInsets();
+            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                    ? remaining.consumeDisplayCutout() : remaining;
         });
-        setContentView(web);
+        setContentView(safeArea);
+        safeArea.requestApplyInsets();
         web.loadUrl("file:///android_asset/index.html");
     }
 
