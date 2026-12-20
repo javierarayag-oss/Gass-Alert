@@ -51,7 +51,7 @@ class Monitor:
 
     def authorize(self, device, token):
         cfg = self.config['devices'].get(device)
-        return bool(cfg and len(cfg.get('token', '')) >= 32 and
+        return bool(cfg and isinstance(token, str) and token.isascii() and len(cfg.get('token', '')) >= 32 and
                     hmac.compare_digest(cfg['token'], token))
 
     def queue(self, device, kind, text):
@@ -183,7 +183,9 @@ def send_message(channel, recipient, text):
         raise ValueError('Canal no admitido')
 
 
-def serve(monitor, port, live, cert=None, key=None, bind='127.0.0.1'):
+def serve(monitor, port, live, cert=None, key=None, bind='127.0.0.1', config_path=None):
+    from app_api import AppApi, save_config
+    app_api = AppApi(monitor, (lambda cfg: save_config(config_path, cfg)) if config_path else None, live)
     if bind != '127.0.0.1' and not (cert and key):
         raise ValueError('Para escuchar fuera del PC, proporciona certificado TLS y clave')
 
@@ -195,7 +197,34 @@ def serve(monitor, port, live, cert=None, key=None, bind='127.0.0.1'):
         def log_message(self, *args):
             pass
 
+        def app_request(self):
+            body = None
+            try:
+                if self.command == 'POST':
+                    n = int(self.headers.get('Content-Length', '0'))
+                    if not 0 < n <= 16384:
+                        self.send_error(413); return
+                    body = json.loads(self.rfile.read(n))
+                token = self.headers.get('Authorization', '').removeprefix('Bearer ')
+                status, result = app_api.handle(self.command, self.path, token, body)
+                payload = json.dumps(result, ensure_ascii=False, allow_nan=False).encode()
+                self.send_response(status)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('Content-Length', str(len(payload)))
+                self.end_headers(); self.wfile.write(payload)
+            except (ValueError, TypeError):
+                self.send_error(400)
+            except TimeoutError:
+                self.send_error(408)
+
+        def do_GET(self):
+            self.app_request()
+
         def do_POST(self):
+            if self.path.startswith('/api/'):
+                self.app_request()
+                return
             try:
                 if not self.path.startswith('/readings/'):
                     self.send_error(404); return
@@ -240,7 +269,7 @@ def serve(monitor, port, live, cert=None, key=None, bind='127.0.0.1'):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['init', 'demo', 'serve'])
+    p.add_argument('action', choices=['init', 'demo', 'serve', 'app-key'])
     p.add_argument('--config', default='config.json')
     p.add_argument('--db')
     p.add_argument('--live', action='store_true', help='Habilita envio real; exige credenciales propias')
@@ -252,9 +281,18 @@ def main():
         config = json.loads(Path(__file__).with_name('config.example.json').read_text())
         for cfg in config['devices'].values():
             cfg['token'] = secrets.token_urlsafe(32)
+        config['admin_token'] = secrets.token_urlsafe(32)
         with open(args.config, 'x', encoding='utf-8') as f:
             json.dump(config, f, ensure_ascii=False, indent=2)
+        os.chmod(args.config, 0o600)
         print('Configuracion creada. Completa tara, calibracion y destinatarios. Protege el archivo.')
+        return
+    if args.action == 'app-key':
+        from app_api import save_config
+        config = json.loads(Path(args.config).read_text(encoding='utf-8'))
+        config['admin_token'] = secrets.token_urlsafe(32)
+        save_config(args.config, config)
+        print('Clave de app guardada en admin_token de tu configuracion privada. Reinicia el receptor. No la publiques.')
         return
     if args.action == 'demo':
         config = json.loads(Path(__file__).with_name('config.example.json').read_text())
@@ -278,7 +316,7 @@ def main():
     db = args.db or ('gas-live.sqlite' if args.live else 'gas-dry.sqlite')
     monitor = Monitor(config, db)
     try:
-        serve(monitor, args.port, args.live, args.tls_cert, args.tls_key, args.bind)
+        serve(monitor, args.port, args.live, args.tls_cert, args.tls_key, args.bind, args.config)
     except KeyboardInterrupt:
         pass
     finally:

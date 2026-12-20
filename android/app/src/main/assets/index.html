@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Gass Alert</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="app-header"><div class="brand-mark" aria-hidden="true">G</div><div><strong>Gass Alert</strong><small>Tu gas, a tiempo.</small></div><span class="version">PROTOTIPO</span></header>
+  <div id="mode-banner" class="mode-banner">Demostración · datos simulados · sin envíos</div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <main id="content"></main>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button type="button" data-tab="home" class="active"><span aria-hidden="true">▤</span>Medidores</button>
+    <button type="button" data-tab="alerts"><span aria-hidden="true">◉</span>Avisos</button>
+    <button type="button" data-tab="settings"><span aria-hidden="true">⚙</span>Ajustes</button>
+  </nav>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

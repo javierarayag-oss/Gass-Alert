@@ -16,3 +16,9 @@ firmware/.esphome/
 *.crt
 tmp/
 .DS_Store
+android/.gradle/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+*.apk

@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const M = require('../android/app/src/main/assets/model.js');
+const devices = M.demo();
+assert.equal(devices.length, 3);
+assert(devices.every(d => d.nominal_kg === 45 && !d.recipients.email.length && !d.recipients.telegram.length));
+assert.equal(M.simulate({...devices[0], nominal_kg: 11}, 20).gas_kg, 2.2);
+assert.equal(M.simulate(devices[0], 10).status, 'Nivel crítico');
+assert.equal(M.simulate(devices[0], 20).status, 'Programa el recambio');
+assert.deepEqual(M.recipients('a@example.invalid\na@example.invalid', '12345'), {email:['a@example.invalid'], telegram:['12345']});
+assert.throws(() => M.recipients('bad address', '12345'));
+assert.throws(() => M.recipients('', '@name'));
+assert.throws(() => M.cylinder(45, NaN));
+assert.throws(() => M.cylinder(7, 10));
+assert.throws(() => M.simulate(devices[0], 101));
+assert.equal(M.cylinder(15, 14.5).tare_kg, 14.5);
+console.log('Modelo de app: 12 verificaciones OK. No se enviaron mensajes.');
